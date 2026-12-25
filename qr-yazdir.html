@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Araç Camı QR Kartı — Fatih Sevir</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .toolbar button,
+    .toolbar a {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .toolbar button.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .toolbar button.print-btn {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+
+    /* Printable windshield card */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border: 4px solid #0f172a;
+      border-radius: 28px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.3);
+    }
+
+    .top-pill {
+      display: inline-block;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-size: 16px;
+      color: #334155;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .qr-wrap {
+      display: inline-flex;
+      padding: 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      background: #fff;
+      margin-bottom: 18px;
+    }
+
+    .qr-wrap img {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+
+    .phone {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .url {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .hint {
+      max-width: 440px;
+      font-size: 13px;
+      color: #475569;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar,
+      .hint {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        margin: 24px auto;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="active" id="siteModeBtn">Site QR (Önerilen)</button>
+    <button type="button" id="telModeBtn">Direkt Arama QR</button>
+    <button type="button" class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
+    <a href="index.html">Siteye Dön</a>
+  </div>
+
+  <section class="card">
+    <div class="top-pill">Şahsi Araç Bilgilendirme</div>
+    <h1 id="cardTitle">Aracım Engel Olduysa</h1>
+    <p class="desc" id="cardDesc">
+      QR kodu telefon kamerasıyla okutarak <strong>hemen arayabilir</strong> veya <strong>WhatsApp'tan yazabilirsiniz</strong>.
+    </p>
+
+    <div class="qr-wrap">
+      <img id="qrImg" src="qr-site.svg" alt="Fatih Sevir İletişim QR Kodu" />
+    </div>
+
+    <div class="phone">0543 942 16 19</div>
+    <div class="name">Fatih Sevir</div>
+    <div class="url" id="cardSub">fatihsevir.vercel.app</div>
+  </section>
+
+  <p class="hint">
+    Not: "Site QR" <strong>fatihsevir.vercel.app</strong> sayfasını açar (Arama + WhatsApp + Rehbere Kaydet). "Direkt Arama QR" ise okutunca doğrudan telefon arama ekranını açar.
+  </p>
+
+  <script>
+    const siteModeBtn = document.getElementById("siteModeBtn");
+    const telModeBtn = document.getElementById("telModeBtn");
+    const qrImg = document.getElementById("qrImg");
+    const cardDesc = document.getElementById("cardDesc");
+    const cardSub = document.getElementById("cardSub");
+
+    siteModeBtn.addEventListener("click", () => {
+      siteModeBtn.classList.add("active");
+      telModeBtn.classList.remove("active");
+      qrImg.src = "qr-site.svg";
+      cardDesc.innerHTML = "QR kodu telefon kamerasıyla okutarak <strong>hemen arayabilir</strong> veya <strong>WhatsApp'tan yazabilirsiniz</strong>.";
+      cardSub.textContent = "fatihsevir.vercel.app";
+    });
+
+    telModeBtn.addEventListener("click", () => {
+      telModeBtn.classList.add("active");
+      siteModeBtn.classList.remove("active");
+      qrImg.src = "qr-arama.svg";
+      cardDesc.innerHTML = "QR kodu telefon kamerasıyla okutarak <strong>doğrudan arama ekranını</strong> açabilirsiniz.";
+      cardSub.textContent = "tel:+905439421619";
+    });
+  </script>
+</body>
+</html>
