@@ -21,7 +21,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 18px;
+      gap: 16px;
     }
 
     .toolbar {
@@ -30,11 +30,12 @@
       gap: 8px;
       justify-content: center;
       align-items: center;
+      max-width: 680px;
     }
 
     .toolbar button,
     .toolbar a {
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: #fff;
@@ -57,94 +58,136 @@
       border-color: #16a34a;
     }
 
-    /* Kompakt araç camı kartı (95mm x 120mm) */
+    /* A4 önizleme alanı: yazıcı kartı büyütüp tüm A4'e yaymasın diye gerçek A4 oranında */
+    .a4-sheet {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .cut-guide {
+      display: inline-block;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    /* Kart boyutları (varsayılan: Küçük 7,5 x 8 cm) */
     .card {
-      width: 95mm;
       background: #fff;
-      border: 2.5px solid #0f172a;
-      border-radius: 16px;
-      padding: 16px 14px 14px;
+      border: 2px solid #0f172a;
+      border-radius: 8px;
       text-align: center;
-      box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
+
+    .card.size-xs {
+      width: 60mm;
+      height: 66mm;
+      padding: 4mm 3.5mm;
+      gap: 2mm;
+    }
+    .card.size-xs .top-pill { font-size: 6.5px; padding: 2px 6px; }
+    .card.size-xs h1 { font-size: 11px; }
+    .card.size-xs .desc { font-size: 7px; }
+    .card.size-xs .qr-wrap { padding: 3px; border-radius: 6px; }
+    .card.size-xs .qr-wrap img { width: 32mm; height: 32mm; }
+    .card.size-xs .name { font-size: 9px; }
+
+    .card.size-sm {
+      width: 75mm;
+      height: 82mm;
+      padding: 5mm 4mm;
+      gap: 2.5mm;
+    }
+    .card.size-sm .top-pill { font-size: 7.5px; padding: 3px 8px; }
+    .card.size-sm h1 { font-size: 14px; }
+    .card.size-sm .desc { font-size: 8.5px; }
+    .card.size-sm .qr-wrap { padding: 4px; border-radius: 8px; }
+    .card.size-sm .qr-wrap img { width: 41mm; height: 41mm; }
+    .card.size-sm .name { font-size: 11px; }
+
+    .card.size-md {
+      width: 90mm;
+      height: 98mm;
+      padding: 6mm 5mm;
+      gap: 3mm;
+    }
+    .card.size-md .top-pill { font-size: 9px; padding: 3.5px 10px; }
+    .card.size-md h1 { font-size: 17px; }
+    .card.size-md .desc { font-size: 10px; }
+    .card.size-md .qr-wrap { padding: 5px; border-radius: 10px; }
+    .card.size-md .qr-wrap img { width: 50mm; height: 50mm; }
+    .card.size-md .name { font-size: 12.5px; }
 
     .top-pill {
       display: inline-block;
       background: #0f172a;
       color: #fff;
-      font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
     h1 {
-      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 4px;
       color: #0f172a;
+      line-height: 1.15;
     }
 
     .desc {
-      font-size: 11px;
       color: #334155;
-      margin-bottom: 10px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .qr-wrap {
       display: inline-flex;
-      padding: 7px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
+      border: 1px solid #cbd5e1;
       background: #fff;
-      margin-bottom: 10px;
     }
 
     .qr-wrap img {
-      width: 48mm;
-      height: 48mm;
       display: block;
     }
 
     .name {
-      font-size: 13px;
       font-weight: 700;
-      color: #334155;
+      color: #1e293b;
     }
 
     .hint {
-      max-width: 95mm;
+      max-width: 440px;
       font-size: 12px;
       color: #475569;
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
-    /* Yazdırma ve PDF: kağıt tam olarak siyah çerçeve boyutunda */
+    /* Gerçek A4 sayfa: yazıcı kartı büyütüp tam sayfaya yayamaz */
     @page {
-      size: 95mm 104mm;
-      margin: 0;
+      size: A4 portrait;
+      margin: 10mm;
     }
 
     @media print {
       html,
       body {
-        width: 95mm;
-        height: 104mm;
+        width: 190mm;
+        height: auto;
         min-height: 0;
-        overflow: hidden;
         background: #fff !important;
         padding: 0;
         margin: 0;
+        display: block;
       }
 
       .toolbar,
@@ -152,18 +195,14 @@
         display: none !important;
       }
 
+      .a4-sheet {
+        display: block;
+        width: 100%;
+      }
+
       .card {
-        width: 95mm;
-        height: 104mm;
-        border: 3px solid #0f172a;
-        border-radius: 0;
         box-shadow: none !important;
-        margin: 0;
-        padding: 10mm 6mm;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+        border-radius: 6px;
         page-break-inside: avoid;
         break-inside: avoid;
       }
@@ -172,28 +211,35 @@
 </head>
 <body>
   <div class="toolbar">
-    <button type="button" class="active" id="siteModeBtn">Site QR (Önerilen)</button>
+    <button type="button" class="active" id="siteModeBtn">Site QR</button>
     <button type="button" id="telModeBtn">Direkt Arama QR</button>
+    <button type="button" id="sizeXsBtn">Çok Küçük (6 cm)</button>
+    <button type="button" class="active" id="sizeSmBtn">Küçük (7,5 cm)</button>
+    <button type="button" id="sizeMdBtn">Orta (9 cm)</button>
     <button type="button" class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
     <a href="index.html">Siteye Dön</a>
   </div>
 
-  <section class="card" id="printCard">
-    <div class="top-pill">Şahsi Araç Bilgilendirme</div>
-    <h1 id="cardTitle">Aracım Engel Olduysa</h1>
-    <p class="desc" id="cardDesc">
-      QR kodu okutup <strong>hemen arayabilir</strong> veya <strong>WhatsApp'tan yazabilirsiniz</strong>.
-    </p>
+  <div class="a4-sheet">
+    <div class="cut-guide">
+      <section class="card size-sm" id="printCard">
+        <div class="top-pill">Şahsi Araç Bilgilendirme</div>
+        <h1>Aracım Engel Olduysa</h1>
+        <p class="desc" id="cardDesc">
+          QR kodu okutup <strong>hemen arayabilir</strong> veya <strong>WhatsApp'tan yazabilirsiniz</strong>.
+        </p>
 
-    <div class="qr-wrap">
-      <img id="qrImg" src="qr-site.svg" alt="Fatih Sevir İletişim QR Kodu" />
+        <div class="qr-wrap">
+          <img id="qrImg" src="qr-site.svg" alt="Fatih Sevir İletişim QR Kodu" />
+        </div>
+
+        <div class="name">Fatih Sevir</div>
+      </section>
     </div>
-
-    <div class="name">Fatih Sevir</div>
-  </section>
+  </div>
 
   <p class="hint">
-    Kart boyutu <strong>9,5 × 10,4 cm</strong> olarak ayarlandı. Yazdır / PDF Kaydet dediğinizde kağıt tam olarak siyah çerçeve boyutunda çıkar.
+    Yazıcıların kartı büyütüp tüm A4 sayfasına yaymaması için baskı sayfası <strong>gerçek A4</strong> olarak ayarlandı. Çıktı aldıktan sonra <strong>siyah çerçeveden kesip</strong> ön cama yapıştırabilirsiniz.
   </p>
 
   <script>
@@ -201,6 +247,23 @@
     const telModeBtn = document.getElementById("telModeBtn");
     const qrImg = document.getElementById("qrImg");
     const cardDesc = document.getElementById("cardDesc");
+    const printCard = document.getElementById("printCard");
+
+    const sizeXsBtn = document.getElementById("sizeXsBtn");
+    const sizeSmBtn = document.getElementById("sizeSmBtn");
+    const sizeMdBtn = document.getElementById("sizeMdBtn");
+    const sizeBtns = [sizeXsBtn, sizeSmBtn, sizeMdBtn];
+
+    function setSize(cls, activeBtn) {
+      printCard.classList.remove("size-xs", "size-sm", "size-md");
+      printCard.classList.add(cls);
+      sizeBtns.forEach(b => b.classList.remove("active"));
+      activeBtn.classList.add("active");
+    }
+
+    sizeXsBtn.addEventListener("click", () => setSize("size-xs", sizeXsBtn));
+    sizeSmBtn.addEventListener("click", () => setSize("size-sm", sizeSmBtn));
+    sizeMdBtn.addEventListener("click", () => setSize("size-md", sizeMdBtn));
 
     siteModeBtn.addEventListener("click", () => {
       siteModeBtn.classList.add("active");
