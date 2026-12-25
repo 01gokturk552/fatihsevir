@@ -199,7 +199,6 @@
     </div>
 
     <div class="name">Fatih Sevir</div>
-    <div class="url" id="cardSub">fatihsevir.vercel.app</div>
   </section>
 
   <p class="hint">
@@ -211,14 +210,12 @@
     const telModeBtn = document.getElementById("telModeBtn");
     const qrImg = document.getElementById("qrImg");
     const cardDesc = document.getElementById("cardDesc");
-    const cardSub = document.getElementById("cardSub");
 
     siteModeBtn.addEventListener("click", () => {
       siteModeBtn.classList.add("active");
       telModeBtn.classList.remove("active");
       qrImg.src = "qr-site.svg";
       cardDesc.innerHTML = "QR kodu okutup <strong>hemen arayabilir</strong> veya <strong>WhatsApp'tan yazabilirsiniz</strong>.";
-      cardSub.textContent = "fatihsevir.vercel.app";
     });
 
     telModeBtn.addEventListener("click", () => {
@@ -226,7 +223,6 @@
       siteModeBtn.classList.remove("active");
       qrImg.src = "qr-arama.svg";
       cardDesc.innerHTML = "QR kodu okutup <strong>doğrudan arama ekranını</strong> açabilirsiniz.";
-      cardSub.textContent = "Doğrudan Arama";
     });
   </script>
 </body>
